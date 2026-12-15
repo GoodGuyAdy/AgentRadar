@@ -1,4 +1,4 @@
-"""AgentRadar AgentRun — context manager and tracker for agent runs."""
+"""AgentRadar AgentRun - context manager and tracker for agent runs."""
 
 from __future__ import annotations
 

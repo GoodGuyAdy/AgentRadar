@@ -1,4 +1,4 @@
-"""AgentRadar client — main entry point for the SDK."""
+"""AgentRadar client - main entry point for the SDK."""
 
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ class AgentRadar:
     ) -> AgentRun:
         """Return an AgentRun context manager for tracking one agent run."""
         if not self.config.enabled:
-            logger.debug("AgentRadar telemetry disabled — returning no-op run.")
+            logger.debug("AgentRadar telemetry disabled - returning no-op run.")
             return _NoOpRun(client=self, agent_name=agent_name, run_id=run_id)
         return AgentRun(
             client=self,

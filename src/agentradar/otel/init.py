@@ -1,4 +1,4 @@
-"""agentradar.init() — zero-code OTel instrumentation setup.
+"""agentradar.init() - zero-code OTel instrumentation setup.
 
 This module wires up a BatchSpanProcessor + OTLP/HTTP exporter pointing at
 the AgentRadar backend, optionally wrapping it in a PayloadStrippingProcessor.
@@ -6,12 +6,12 @@ It also activates framework instrumentors (auto-detected or explicit).
 
 Design constraints
 ------------------
-* NEVER breaks or blocks the host app — all setup in try/except.
-* Idempotent — calling init() twice is a no-op after the first call.
-* Backward-compatible — does not touch AgentRadar / AgentRun / manual API.
-* Minimal core footprint — only opentelemetry-api/sdk/exporter-otlp-proto-http
+* NEVER breaks or blocks the host app - all setup in try/except.
+* Idempotent - calling init() twice is a no-op after the first call.
+* Backward-compatible - does not touch AgentRadar / AgentRun / manual API.
+* Minimal core footprint - only opentelemetry-api/sdk/exporter-otlp-proto-http
   are hard dependencies; framework instrumentors are optional extras.
-* atexit flush — short scripts don't lose their last batch.
+* atexit flush - short scripts don't lose their last batch.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ _span_processor: Any = None  # the BatchSpanProcessor (or wrapping processor)
 
 
 def _reset_for_testing() -> None:
-    """Internal — reset global state so unit tests can call init() multiple times."""
+    """Internal - reset global state so unit tests can call init() multiple times."""
     global _initialized, _provider, _span_processor
     with _init_lock:
         _initialized = False
@@ -75,9 +75,9 @@ def init(
         Backend base URL.  Defaults to ``https://api.agent-radar.in``.
         Falls back to ``AGENTRADAR_ENDPOINT`` / ``AR_ENDPOINT``.
     frameworks:
-        ``"auto"`` (default) — detect installed frameworks and instrument them.
-        ``["openai", "langchain"]`` — explicit list of frameworks to instrument.
-        ``[]`` or ``None`` — skip auto-instrumentation (OTel still set up).
+        ``"auto"`` (default) - detect installed frameworks and instrument them.
+        ``["openai", "langchain"]`` - explicit list of frameworks to instrument.
+        ``[]`` or ``None`` - skip auto-instrumentation (OTel still set up).
     include_payloads:
         When ``False`` (default) prompt / completion / input / output content
         attributes are stripped from spans before export.
@@ -99,7 +99,7 @@ def init(
 
     with _init_lock:
         if _initialized:
-            logger.debug("AgentRadar: init() called again — skipping (already initialised).")
+            logger.debug("AgentRadar: init() called again - skipping (already initialised).")
             return
 
         try:
@@ -166,7 +166,7 @@ def _do_init(
     metadata: dict[str, Any] | None = None,
     **opts: Any,
 ) -> None:
-    """Actual setup — called once, inside the lock, exceptions bubble up."""
+    """Actual setup - called once, inside the lock, exceptions bubble up."""
     global _provider, _span_processor
 
     from opentelemetry import trace as otel_trace
@@ -233,13 +233,13 @@ def _do_init(
     _span_processor = active_processor
 
     # ------------------------------------------------------------------
-    # TracerProvider — reuse existing global if already configured
+    # TracerProvider - reuse existing global if already configured
     # ------------------------------------------------------------------
     existing_provider = otel_trace.get_tracer_provider()
 
     # Check if the existing provider is a real TracerProvider (not the no-op proxy)
     if isinstance(existing_provider, TracerProvider):
-        # User already has a provider — just add our processor to it
+        # User already has a provider - just add our processor to it
         existing_provider.add_span_processor(active_processor)
         _provider = existing_provider
         logger.debug(
@@ -247,7 +247,7 @@ def _do_init(
             traces_endpoint,
         )
     else:
-        # No provider yet — create one and set it as the global
+        # No provider yet - create one and set it as the global
         import json
         resource_attrs: dict[str, Any] = {SERVICE_NAME: resolved_service}
         if metadata:

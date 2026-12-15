@@ -113,7 +113,7 @@ def _strip_span(span: ReadableSpan) -> ReadableSpan:
     """
     import copy
 
-    stripped = copy.copy(span)  # shallow copy — same underlying immutable fields
+    stripped = copy.copy(span)  # shallow copy - same underlying immutable fields
 
     # Strip attributes
     orig_attrs = span.attributes or {}

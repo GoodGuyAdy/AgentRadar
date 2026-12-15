@@ -109,7 +109,7 @@ def build_event(
     if metadata is not None:
         event["metadata"] = _ensure_dict(metadata)
 
-    # Payload gating — strip sensitive data unless explicitly enabled
+    # Payload gating - strip sensitive data unless explicitly enabled
     if include_payloads:
         if input is not None:
             event["input"] = _ensure_dict(input)

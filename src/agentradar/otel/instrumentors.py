@@ -1,4 +1,4 @@
-"""Auto-instrumentation — detect and enable framework instrumentors.
+"""Auto-instrumentation - detect and enable framework instrumentors.
 
 This module tries to import and activate the matching OpenInference or
 OpenLLMetry instrumentor for each detected framework.  It never crashes the

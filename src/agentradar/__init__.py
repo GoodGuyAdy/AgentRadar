@@ -1,4 +1,4 @@
-"""AgentRadar Python SDK — AI agent observability."""
+"""AgentRadar Python SDK - AI agent observability."""
 
 from agentradar.client import AgentRadar, AsyncAgentRadar
 from agentradar.run import AgentRun, AsyncAgentRun

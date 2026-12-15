@@ -1,4 +1,4 @@
-"""Simulated agent example — runs without any external AI API keys.
+"""Simulated agent example - runs without any external AI API keys.
 
 This example demonstrates how the SDK works end-to-end using simulated data.
 Run: python examples/simulated_agent.py

@@ -1,8 +1,8 @@
 """OTel-based decorators for plain-Python custom agents and tools.
 
 Provides:
-- `@agent("AgentName")` or `@agent` — traces an agent execution
-- `@tool("ToolName")` or `@tool` — traces a tool execution
+- `@agent("AgentName")` or `@agent` - traces an agent execution
+- `@tool("ToolName")` or `@tool` - traces a tool execution
 
 Both decorators create OpenTelemetry spans with OpenInference semantic
 conventions (e.g. `openinference.span.kind = "AGENT"` or `"TOOL"`),

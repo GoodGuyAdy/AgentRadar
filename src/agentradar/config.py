@@ -70,5 +70,5 @@ class Config:
                 "api_key is required. Pass it explicitly or set the "
                 "AGENTRADAR_API_KEY environment variable."
             )
-        # Normalise endpoint — strip trailing slash
+        # Normalise endpoint - strip trailing slash
         self.endpoint = self.endpoint.rstrip("/")

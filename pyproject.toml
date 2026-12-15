@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "agentradar-sdk"
 version = "0.2.4"
-description = "AI agent observability SDK — track runs, LLM calls, tool calls, and errors."
+description = "AI agent observability SDK - track runs, LLM calls, tool calls, and errors."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Aditya Dubey", email = "adityadubey477@gmail.com" }]
